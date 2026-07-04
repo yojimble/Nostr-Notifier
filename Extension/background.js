@@ -14,6 +14,7 @@ const LOOKBACK_SECONDS = 90 * 60; // overlap window so a slightly-late alarm nev
 const RELAY_TIMEOUT_MS = 8000;
 const MAX_SEEN_IDS = 500; // per account, oldest dropped first
 const PROFILE_REFRESH_SECONDS = 24 * 60 * 60;
+const GIFT_WRAP_FETCH_LIMIT = 200; // no `since` bound, so cap how many the relay sends back
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.alarms.create(ALARM_NAME, { periodInMinutes: CHECK_PERIOD_MINUTES });
@@ -164,9 +165,20 @@ async function checkAccount(account) {
   // check after that only needs to look back to the last successful check.
   const since = account.lastChecked ? account.lastChecked - LOOKBACK_SECONDS : 0;
 
-  const filter = { kinds: [1, 4, 1059], "#p": [account.hex], since };
+  // Mentions (kind 1) and legacy DMs (kind 4) carry a real created_at, so an
+  // incremental `since` filter is safe. Gift-wrapped DMs (kind 1059, NIP-59)
+  // deliberately randomize created_at up to ~2 days into the past to avoid
+  // timing analysis, so a `since` cutoff can cause relays to silently omit
+  // a wrap that actually just arrived. Fetch those with no time bound at
+  // all and rely purely on seenIds for dedup instead.
+  const mentionFilter = { kinds: [1, 4], "#p": [account.hex], since };
+  const giftWrapFilter = { kinds: [1059], "#p": [account.hex], limit: GIFT_WRAP_FETCH_LIMIT };
+
   const results = await Promise.allSettled(
-    RELAYS.map((relay) => queryRelay(relay, filter))
+    RELAYS.flatMap((relay) => [
+      queryRelay(relay, mentionFilter),
+      queryRelay(relay, giftWrapFilter),
+    ])
   );
 
   const byId = new Map();
