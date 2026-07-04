@@ -34,8 +34,9 @@ the toolbar icon — without ever touching your private key.
 
 1. Click the extension icon.
 2. Paste an `npub1...` into the input box and click **Add**. On first add,
-   it pulls that account's entire mention/DM history; after that it only
-   checks for what's new since the last check.
+   it does a backlog catch-up pull of that account's mentions/DMs (not just
+   the last hour); after that it only checks for what's new since the last
+   check. This isn't a guaranteed complete history — see Known limitations.
 3. Repeat for each account you want watched.
 4. Click the refresh icon (⟳) any time to check immediately instead of
    waiting for the hourly background check.
@@ -49,6 +50,12 @@ the toolbar icon — without ever touching your private key.
 - The relay list is hardcoded in `Extension/background.js` (`RELAYS`).
 - No decryption, so DM content/sender is never shown — only "you have N
   new items."
+- The first-ever check for an account isn't a guaranteed complete history:
+  gift-wrapped DMs (kind `1059`) are capped at 200 events per relay, and
+  mentions/legacy DMs (kinds `1` and `4`) are subject to whatever default
+  limit each relay applies server-side, since no explicit cap is requested
+  for those. Accounts with a very large backlog on a given relay may not
+  see everything that far back.
 - Chrome may unload the background service worker between checks (normal
   for Manifest V3); the hourly `chrome.alarms` timer wakes it back up
   regardless, and the badge is re-derived from storage every time the

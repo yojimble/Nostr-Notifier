@@ -42,6 +42,11 @@ lights up a badge dot on the toolbar icon when something new arrives.
   add/remove relays.
 - No decryption, so DM content/sender is never shown, only "you have N new
   items."
+- The first check for a newly-added account does a backlog catch-up, but
+  it's not a guaranteed complete history: gift-wrapped DMs (kind `1059`)
+  are capped at 200 per relay, and mentions/legacy DMs (kinds `1`/`4`) are
+  subject to each relay's own default limit. Very large backlogs may not
+  be fully retrieved.
 - Chrome may unload the background service worker between checks (normal
   for Manifest V3) — the hourly `chrome.alarms` timer wakes it back up
   regardless, so this doesn't affect correctness.
