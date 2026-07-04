@@ -1,0 +1,204 @@
+body {
+  width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 10px 12px 12px;
+  color: #1a1a1a;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.headerBtns {
+  display: flex;
+  gap: 2px;
+}
+
+#checkNow,
+#settingsBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+#checkNow:hover,
+#settingsBtn:hover {
+  background: #eee;
+}
+#checkNow.spinning {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.settingsPanel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.settingsPanel.hidden {
+  display: none;
+}
+#badgeColorInput {
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#addForm {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+#npubInput {
+  flex: 1;
+  padding: 5px 7px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 12px;
+}
+#addForm button {
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.error {
+  color: var(--badge-color, #dd3333);
+  font-size: 11px;
+  margin: 0 0 6px;
+  min-height: 0;
+}
+.error:empty {
+  display: none;
+}
+
+.empty {
+  color: #888;
+  font-size: 12px;
+  text-align: center;
+  margin: 16px 0;
+}
+
+#accountList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#accountList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ccc;
+  flex-shrink: 0;
+}
+.dot.lit {
+  background: var(--badge-color, #dd3333);
+}
+
+.npub {
+  flex: 1;
+  font-family: monospace;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unreadCount {
+  font-size: 11px;
+  color: var(--badge-color, #dd3333);
+  font-weight: 600;
+  min-width: 14px;
+  text-align: right;
+}
+
+.markRead {
+  font-size: 11px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+.markRead:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.removeBtn {
+  border: none;
+  background: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 4px;
+}
+.removeBtn:hover {
+  color: var(--badge-color, #dd3333);
+}
+
+.dismissAll {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.dismissAll:hover {
+  background: #eee;
+}
+
+footer {
+  margin-top: 8px;
+  font-size: 10px;
+  color: #999;
+  text-align: center;
+}
