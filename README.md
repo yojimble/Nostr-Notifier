@@ -2,13 +2,13 @@
 
 A small Chrome/Chromium browser extension that watches one or more Nostr
 accounts (by `npub`) for new mentions and DMs, and shows an unread count on
-the toolbar icon — without ever touching your private key.
+the toolbar icon — without ever touching private keys.
 
 ## What it does
 
 - Add any number of `npub1...` public keys via the popup.
 - Once an hour (and any time you click the refresh button), it queries a
-  set of public relays for events tagging your pubkey:
+  set of public relays for events tagging the pubkeys:
   - kind `1` — mentions/replies
   - kind `4` — legacy encrypted DMs
   - kind `1059` — NIP-17 gift-wrapped DMs
