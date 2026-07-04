@@ -33,8 +33,8 @@ lights up a badge dot on the toolbar icon when something new arrives.
 3. Repeat for each account you want watched
 4. Click the refresh icon (⟳) any time to check immediately instead of
    waiting for the hourly alarm
-5. When a dot lights up red next to an account, click **Mark read** to
-   clear it
+5. When a dot lights up next to an account, click **Dismiss** to clear it
+   (or **Dismiss all** to clear every account at once)
 
 ## Known limitations (v0.1)
 
