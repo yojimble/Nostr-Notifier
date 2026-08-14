@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nostr Notifier",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Get an alert when any of your Nostr accounts receive a DM or mention.",
   "permissions": ["storage", "alarms"],
   "host_permissions": ["wss://*/*"],
